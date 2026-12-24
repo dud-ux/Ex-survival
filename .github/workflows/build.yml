@@ -7,6 +7,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with: { dotnet-version: '10.0.x' }
+      - run: curl -fsSL https://raw.githubusercontent.com/XiaofengdiZhu/SurvivalcraftTemplateModForAPI/API1.9/nuget.config -o nuget.config && cat nuget.config
       - run: dotnet build ExSurvival.csproj -c Release -o out
       - run: mkdir pack && cp out/ExSurvival.dll modinfo.json pack/ && cp -r Assets pack/ && cd pack && zip -r ../ExSurvival.scmod .
       - uses: actions/upload-artifact@v4
